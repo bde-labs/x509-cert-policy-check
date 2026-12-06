@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x509-cert-policy-check"
+version = "0.1.0"
+description = "Offline zero-dependency ASN.1 DER/PEM auditor for X.509v3 certificates and PKCS#10 CSR key and validity policy."
+requires-python = ">=3.9"
+dependencies = []
+license = "MIT"
+keywords = ["x509", "pkcs10", "asn1", "der", "tls", "pki"]
+
+[project.scripts]
+x509-cert-policy-check = "x509_cert_policy_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/x509-cert-policy-check"
+Repository = "https://github.com/bde-labs/x509-cert-policy-check"
+Issues = "https://github.com/bde-labs/x509-cert-policy-check/issues"
+
+[tool.setuptools]
+packages = ["x509_cert_policy_check"]

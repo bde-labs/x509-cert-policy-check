@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+for sample in valid_p384_server.pem valid_bundle.pem valid_p384_csr.pem; do
+  python3 -B -m x509_cert_policy_check "samples/$sample" > /dev/null
+done
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+printf '\x30\x81\x05\x02\x01\x01\x05\x00' > "$tmpdir/failing_noncanonical.der"
+for sample in samples/failing_p256_policy.pem "$tmpdir/failing_noncanonical.der"; do
+  for mode in text json; do
+    args=()
+    if [[ "$mode" == json ]]; then args+=(--json); fi
+    status=0
+    python3 -B -m x509_cert_policy_check "$sample" "${args[@]}" > /dev/null || status=$?
+    [[ "$status" == 1 ]]
+  done
+done
